@@ -1,10 +1,11 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import Image from "next/image";
 import { AnimatePresence, motion, MotionConfig, type Variants } from "framer-motion";
-import { CheckCircle2, Clock, Mail, MapPin, Phone, Send, type LucideIcon } from "lucide-react";
+import { CheckCircle2, Mail, MapPin, Phone } from "lucide-react";
 import data from "../data/content.json";
-import type { ContactChannelIcon, ContentData } from "../data/type";
+import type { ContentData } from "../data/type";
 
 const content = (data as unknown as ContentData).AbegChop.sections.Contact.variants.AbegChopContact1;
 
@@ -12,259 +13,288 @@ const ease: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 const stagger: Variants = {
   hidden: {},
-  show: { transition: { staggerChildren: 0.1, delayChildren: 0.1 } },
+  show: { transition: { staggerChildren: 0.1, delayChildren: 0.08 } },
 };
 
 const rise: Variants = {
-  hidden: { opacity: 0, y: 28 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.8, ease } },
+  hidden: { opacity: 0, y: 24 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.75, ease } },
 };
-
-const iconMap: Record<ContactChannelIcon, LucideIcon> = {
-  mail: Mail,
-  phone: Phone,
-  mapPin: MapPin,
-  clock: Clock,
-};
-
-const inputClass =
-  "mt-1.5 w-full rounded-[14px] border border-transparent bg-[#FDF7EC] px-4 py-3 text-sm text-[#1E2433] placeholder:text-[#4B5563]/60 transition-colors duration-300 focus:border-[#F97316] focus:outline-none";
 
 export default function Contact() {
-  const [selectedTopic, setSelectedTopic] = useState<string>(content.topics[0] ?? "Donate Food");
-  const [name, setName] = useState("");
+  const [firstName, setFirstName] = useState("");
+  const [lastName, setLastName] = useState("");
+  const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
-  const [location, setLocation] = useState("");
+  const [businessName, setBusinessName] = useState("");
   const [message, setMessage] = useState("");
   const [submitted, setSubmitted] = useState(false);
 
+  const emailChannel = content.channels.find((c) => c.icon === "mail");
+  const phoneChannel = content.channels.find((c) => c.icon === "phone");
+  const addressChannel = content.channels.find((c) => c.icon === "mapPin");
+
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (!name.trim() || !email.trim() || !message.trim()) return;
+    if (!firstName.trim() || !email.trim() || !message.trim()) return;
     setSubmitted(true);
   };
 
   const handleReset = () => {
-    setName("");
+    setFirstName("");
+    setLastName("");
+    setPhone("");
     setEmail("");
-    setLocation("");
+    setBusinessName("");
     setMessage("");
     setSubmitted(false);
   };
 
   return (
     <MotionConfig reducedMotion="user">
-      <section id="contact" className="relative w-full scroll-mt-24 overflow-hidden bg-[#FDF7EC] py-14 md:py-20">
-        <div className="mx-auto w-full max-w-[1280px] px-6 lg:px-8">
-          <div className="grid items-start gap-12 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16">
-            {/* Intro + channels */}
-            <motion.div
-              variants={stagger}
-              initial="hidden"
-              whileInView="show"
-              viewport={{ once: true, margin: "-80px" }}
-            >
-              <motion.div variants={rise} className="flex items-center gap-2.5">
-                <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#F97316]/10 text-[#F97316]">
-                  <Mail size={15} />
-                </span>
-                <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#1E2433]">
-                  {content.eyebrow}
-                </span>
+      <section id="contact" className="relative w-full scroll-mt-24 overflow-hidden bg-[#FDF7EC]">
+        {/* Top Atmospheric Banner + Floating Form Card */}
+        <div className="relative overflow-hidden bg-[#1E2433] py-16 md:py-24">
+          {/* Background image with warm theme-matched overlay */}
+          <Image
+            src="/contact.webp"
+            alt="Community sharing a meal"
+            fill
+            sizes="100vw"
+            className="object-cover object-center opacity-35"
+          />
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-[#1E2433]/95 via-[#1E2433]/80 to-[#F97316]/45" />
+          <div className="pointer-events-none absolute -bottom-24 -left-20 h-72 w-72 rounded-full bg-[#F97316]/25 blur-3xl" />
+          <div className="pointer-events-none absolute -right-16 top-10 h-64 w-64 rounded-full bg-[#FDE47A]/20 blur-3xl" />
+
+          <div className="relative z-10 mx-auto w-full max-w-[1280px] px-6 lg:px-8">
+            <div className="grid items-center gap-12 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16">
+              {/* Left Copy */}
+              <motion.div
+                variants={stagger}
+                initial="hidden"
+                whileInView="show"
+                viewport={{ once: true, margin: "-80px" }}
+                className="max-w-lg"
+              >
+                <motion.p
+                  variants={rise}
+                  className="text-xs font-semibold uppercase tracking-[0.2em] text-[#FDE47A]"
+                >
+                  ( {content.eyebrow} )
+                </motion.p>
+
+                <motion.h2
+                  variants={rise}
+                  className="mt-4 text-[clamp(2.25rem,5.5vw,3.75rem)] font-semibold leading-[1.06] tracking-tight text-white"
+                >
+                  <span className="block">Get in Touch</span>
+                  <span className="block">With Us</span>
+                </motion.h2>
+
+                <motion.p
+                  variants={rise}
+                  className="mt-5 text-sm leading-relaxed text-white/85 sm:text-base"
+                >
+                  {content.description}
+                </motion.p>
               </motion.div>
 
-              <motion.h2
-                variants={rise}
-                className="mt-5 text-[clamp(1.875rem,5vw,3rem)] font-semibold leading-[1.1] tracking-tight text-[#1E2433]"
+              {/* Right Floating Form Card */}
+              <motion.div
+                initial={{ opacity: 0, y: 28 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-80px" }}
+                transition={{ duration: 0.8, ease }}
+                className="rounded-[24px] bg-white p-6 shadow-[0_24px_60px_-20px_rgba(15,20,30,0.45)] ring-8 ring-white/20 sm:p-8"
               >
-                {`${content.headingPrefix} ${content.headingHighlight} ${content.headingSuffix}`}
-              </motion.h2>
-
-              <motion.p variants={rise} className="mt-5 max-w-lg text-sm leading-relaxed text-[#4B5563] sm:text-base">
-                {content.description}
-              </motion.p>
-
-              <motion.ul variants={rise} className="mt-8 max-w-lg border-t border-[#E7D8BC]">
-                {content.channels.map((channel) => {
-                  const Icon = iconMap[channel.icon];
-                  const inner = (
-                    <>
-                      <Icon size={18} className="mt-0.5 shrink-0 text-[#F97316]" aria-hidden="true" />
-                      <span className="min-w-0">
-                        <span className="block text-xs text-[#4B5563]">{channel.label}</span>
-                        <span className="mt-0.5 block break-words text-sm font-semibold text-[#1E2433]">
-                          {channel.value}
-                        </span>
+                <AnimatePresence mode="wait">
+                  {submitted ? (
+                    <motion.div
+                      key="success"
+                      initial={{ opacity: 0, scale: 0.96 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      exit={{ opacity: 0, scale: 0.96 }}
+                      transition={{ duration: 0.35, ease }}
+                      className="flex flex-col items-center py-12 text-center"
+                    >
+                      <span className="flex h-16 w-16 items-center justify-center rounded-full bg-[#4CAF50]/15 text-[#2E8B3A]">
+                        <CheckCircle2 size={32} />
                       </span>
-                    </>
-                  );
-
-                  return (
-                    <li key={channel.label} className="border-b border-[#E7D8BC]">
-                      {channel.href ? (
-                        <a
-                          href={channel.href}
-                          className="flex items-start gap-3.5 py-4 transition-colors duration-300 hover:text-[#F97316] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F97316]"
-                        >
-                          {inner}
-                        </a>
-                      ) : (
-                        <div className="flex items-start gap-3.5 py-4">{inner}</div>
-                      )}
-                    </li>
-                  );
-                })}
-              </motion.ul>
-            </motion.div>
-
-            {/* Form */}
-            <motion.div
-              initial={{ opacity: 0, y: 28 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-80px" }}
-              transition={{ duration: 0.8, ease }}
-              className="rounded-[24px] bg-[#F8EEDC] p-6 md:p-8"
-            >
-              <AnimatePresence mode="wait">
-                {submitted ? (
-                  <motion.div
-                    key="success"
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    exit={{ opacity: 0 }}
-                    transition={{ duration: 0.35, ease }}
-                    className="flex flex-col items-center py-10 text-center"
-                  >
-                    <span className="flex h-14 w-14 items-center justify-center rounded-full bg-[#F97316]/10 text-[#F97316]">
-                      <CheckCircle2 size={28} />
-                    </span>
-                    <h3 className="mt-5 text-2xl font-semibold text-[#1E2433]">{content.successTitle}</h3>
-                    <p className="mt-2.5 max-w-md text-sm leading-relaxed text-[#4B5563]">
-                      {content.successDescription}
-                    </p>
-                    <button
-                      type="button"
-                      onClick={handleReset}
-                      className="mt-7 rounded-full px-6 py-3 text-sm font-semibold text-[#1E2433] transition-colors duration-300 hover:bg-[#FDF7EC] hover:text-[#F97316] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F97316]"
+                      <h3 className="mt-5 text-2xl font-semibold text-[#1E2433]">{content.successTitle}</h3>
+                      <p className="mt-2.5 max-w-md text-sm leading-relaxed text-[#4B5563]">
+                        {content.successDescription}
+                      </p>
+                      <button
+                        type="button"
+                        onClick={handleReset}
+                        className="mt-7 rounded-full border border-[#E7D8BC] bg-[#F8EEDC] px-6 py-3 text-sm font-semibold text-[#1E2433] transition-colors duration-300 hover:border-[#F97316] hover:text-[#F97316]"
+                      >
+                        {content.resetButton}
+                      </button>
+                    </motion.div>
+                  ) : (
+                    <motion.form
+                      key="form"
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      exit={{ opacity: 0 }}
+                      transition={{ duration: 0.25 }}
+                      onSubmit={handleSubmit}
+                      className="space-y-4"
                     >
-                      {content.resetButton}
-                    </button>
-                  </motion.div>
-                ) : (
-                  <motion.form
-                    key="form"
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    exit={{ opacity: 0 }}
-                    transition={{ duration: 0.25 }}
-                    onSubmit={handleSubmit}
-                    className="space-y-5"
-                  >
-                    <div>
-                      <h3 className="text-xl font-semibold text-[#1E2433] md:text-2xl">{content.formTitle}</h3>
-                      <p className="mt-1.5 text-sm text-[#4B5563]">{content.formSubtitle}</p>
-                    </div>
+                      <div className="grid gap-4 sm:grid-cols-2">
+                        <div>
+                          <label htmlFor="contact-first-name" className="block text-xs font-semibold text-[#1E2433]">
+                            First Name
+                          </label>
+                          <input
+                            id="contact-first-name"
+                            type="text"
+                            required
+                            value={firstName}
+                            onChange={(e) => setFirstName(e.target.value)}
+                            placeholder="Your first name"
+                            className="mt-1.5 w-full rounded-[12px] border border-[#E7D8BC] bg-[#FDF7EC]/60 px-3.5 py-2.5 text-sm text-[#1E2433] placeholder:text-[#4B5563]/60 focus:border-[#F97316] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#F97316]/20"
+                          />
+                        </div>
 
-                    {/* Topics */}
-                    <div>
-                      <span className="block text-xs font-semibold text-[#1E2433]">{content.topicLabel}</span>
-                      <div className="mt-2.5 flex flex-wrap gap-2">
-                        {content.topics.map((topic) => {
-                          const isActive = selectedTopic === topic;
-                          return (
-                            <button
-                              key={topic}
-                              type="button"
-                              aria-pressed={isActive}
-                              onClick={() => setSelectedTopic(topic)}
-                              className={`rounded-full px-4 py-2 text-xs font-semibold transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F97316] sm:text-sm ${
-                                isActive
-                                  ? "bg-[#F97316] text-white"
-                                  : "bg-[#FDF7EC] text-[#4B5563] hover:text-[#1E2433]"
-                              }`}
-                            >
-                              {topic}
-                            </button>
-                          );
-                        })}
+                        <div>
+                          <label htmlFor="contact-last-name" className="block text-xs font-semibold text-[#1E2433]">
+                            Last Name
+                          </label>
+                          <input
+                            id="contact-last-name"
+                            type="text"
+                            value={lastName}
+                            onChange={(e) => setLastName(e.target.value)}
+                            placeholder="Your last name"
+                            className="mt-1.5 w-full rounded-[12px] border border-[#E7D8BC] bg-[#FDF7EC]/60 px-3.5 py-2.5 text-sm text-[#1E2433] placeholder:text-[#4B5563]/60 focus:border-[#F97316] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#F97316]/20"
+                          />
+                        </div>
                       </div>
-                    </div>
 
-                    <div className="grid gap-4 sm:grid-cols-2">
+                      <div className="grid gap-4 sm:grid-cols-2">
+                        <div>
+                          <label htmlFor="contact-phone" className="block text-xs font-semibold text-[#1E2433]">
+                            Phone Number
+                          </label>
+                          <input
+                            id="contact-phone"
+                            type="tel"
+                            value={phone}
+                            onChange={(e) => setPhone(e.target.value)}
+                            placeholder="Your phone number"
+                            className="mt-1.5 w-full rounded-[12px] border border-[#E7D8BC] bg-[#FDF7EC]/60 px-3.5 py-2.5 text-sm text-[#1E2433] placeholder:text-[#4B5563]/60 focus:border-[#F97316] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#F97316]/20"
+                          />
+                        </div>
+
+                        <div>
+                          <label htmlFor="contact-email" className="block text-xs font-semibold text-[#1E2433]">
+                            Email Address
+                          </label>
+                          <input
+                            id="contact-email"
+                            type="email"
+                            required
+                            value={email}
+                            onChange={(e) => setEmail(e.target.value)}
+                            placeholder="Your email address"
+                            className="mt-1.5 w-full rounded-[12px] border border-[#E7D8BC] bg-[#FDF7EC]/60 px-3.5 py-2.5 text-sm text-[#1E2433] placeholder:text-[#4B5563]/60 focus:border-[#F97316] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#F97316]/20"
+                          />
+                        </div>
+                      </div>
+
                       <div>
-                        <label htmlFor="contact-name" className="block text-xs font-semibold text-[#1E2433]">
-                          {content.nameLabel}
+                        <label htmlFor="contact-business" className="block text-xs font-semibold text-[#1E2433]">
+                          NGO / Organization Name
                         </label>
                         <input
-                          id="contact-name"
+                          id="contact-business"
                           type="text"
-                          required
-                          value={name}
-                          onChange={(e) => setName(e.target.value)}
-                          placeholder={content.namePlaceholder}
-                          className={inputClass}
+                          value={businessName}
+                          onChange={(e) => setBusinessName(e.target.value)}
+                          placeholder="Your NGO, shelter, or organization name"
+                          className="mt-1.5 w-full rounded-[12px] border border-[#E7D8BC] bg-[#FDF7EC]/60 px-3.5 py-2.5 text-sm text-[#1E2433] placeholder:text-[#4B5563]/60 focus:border-[#F97316] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#F97316]/20"
                         />
                       </div>
 
                       <div>
-                        <label htmlFor="contact-email" className="block text-xs font-semibold text-[#1E2433]">
-                          {content.emailLabel}
+                        <label htmlFor="contact-message" className="block text-xs font-semibold text-[#1E2433]">
+                          Message
                         </label>
-                        <input
-                          id="contact-email"
-                          type="email"
+                        <textarea
+                          id="contact-message"
+                          rows={4}
                           required
-                          value={email}
-                          onChange={(e) => setEmail(e.target.value)}
-                          placeholder={content.emailPlaceholder}
-                          className={inputClass}
+                          value={message}
+                          onChange={(e) => setMessage(e.target.value)}
+                          placeholder="Tell us about your NGO, food drive, or volunteer inquiry"
+                          className="mt-1.5 w-full resize-none rounded-[12px] border border-[#E7D8BC] bg-[#FDF7EC]/60 px-3.5 py-2.5 text-sm text-[#1E2433] placeholder:text-[#4B5563]/60 focus:border-[#F97316] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#F97316]/20"
                         />
                       </div>
-                    </div>
 
-                    <div>
-                      <label htmlFor="contact-location" className="block text-xs font-semibold text-[#1E2433]">
-                        {content.locationLabel}
-                      </label>
-                      <input
-                        id="contact-location"
-                        type="text"
-                        value={location}
-                        onChange={(e) => setLocation(e.target.value)}
-                        placeholder={content.locationPlaceholder}
-                        className={inputClass}
-                      />
-                    </div>
+                      <motion.button
+                        type="submit"
+                        whileHover={{ scale: 1.02 }}
+                        whileTap={{ scale: 0.98 }}
+                        transition={{ duration: 0.2, ease }}
+                        className="mt-2 w-full rounded-full bg-[#F97316] px-6 py-3.5 text-sm font-semibold text-white shadow-[0_10px_24px_-10px_rgba(249,115,22,0.85)] transition-colors duration-300 hover:bg-[#EA6A0C]"
+                      >
+                        Submit
+                      </motion.button>
+                    </motion.form>
+                  )}
+                </AnimatePresence>
+              </motion.div>
+            </div>
+          </div>
+        </div>
 
-                    <div>
-                      <label htmlFor="contact-message" className="block text-xs font-semibold text-[#1E2433]">
-                        {content.messageLabel}
-                      </label>
-                      <textarea
-                        id="contact-message"
-                        rows={4}
-                        required
-                        value={message}
-                        onChange={(e) => setMessage(e.target.value)}
-                        placeholder={content.messagePlaceholder}
-                        className={`${inputClass} resize-none`}
-                      />
-                    </div>
+        {/* Bottom "Our NGO Hubs" Strip matching reference */}
+        <div className="bg-[#FDF7EC] py-12 md:py-16">
+          <div className="mx-auto grid w-full max-w-[1280px] items-start gap-8 px-6 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16 lg:px-8">
+            <div>
+              <h3 className="text-2xl font-semibold tracking-tight text-[#1E2433] md:text-3xl">
+                Our NGO Headquarters
+              </h3>
+              <p className="mt-2 max-w-xs text-sm leading-relaxed text-[#4B5563]">
+                Partner NGOs, volunteers, and community donors are always welcome to visit our hub.
+              </p>
+            </div>
 
-                    <motion.button
-                      type="submit"
-                      whileHover={{ scale: 1.02 }}
-                      whileTap={{ scale: 0.98 }}
-                      transition={{ duration: 0.2, ease }}
-                      className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#F97316] px-6 py-3.5 text-sm font-semibold text-white shadow-[0_10px_24px_-10px_rgba(249,115,22,0.9)] transition-colors duration-300 hover:bg-[#EA6A0C]"
-                    >
-                      {content.submitButton}
-                      <Send size={15} />
-                    </motion.button>
-                  </motion.form>
+            <div className="space-y-5">
+              <div>
+                <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#F97316]">
+                  TEXAS • UNITED STATES
+                </p>
+                <p className="mt-1.5 flex items-start gap-2.5 text-xl font-semibold leading-snug text-[#1E2433] md:text-2xl">
+                  <MapPin size={20} className="mt-1 shrink-0 text-[#F97316]" />
+                  <span>{addressChannel?.value ?? "742 Evergreen Terrace, Austin, TX 78701, USA"}</span>
+                </p>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-4 pt-1">
+                {emailChannel && (
+                  <a
+                    href={emailChannel.href}
+                    className="inline-flex items-center gap-2 rounded-full border border-[#E7D8BC] bg-[#F8EEDC] px-4 py-2 text-sm font-semibold text-[#1E2433] transition-colors duration-200 hover:border-[#F97316] hover:text-[#F97316]"
+                  >
+                    <Mail size={15} className="text-[#F97316]" />
+                    {emailChannel.value}
+                  </a>
                 )}
-              </AnimatePresence>
-            </motion.div>
+                {phoneChannel && (
+                  <a
+                    href={phoneChannel.href}
+                    className="inline-flex items-center gap-2 rounded-full border border-[#E7D8BC] bg-[#F8EEDC] px-4 py-2 text-sm font-semibold text-[#1E2433] transition-colors duration-200 hover:border-[#F97316] hover:text-[#F97316]"
+                  >
+                    <Phone size={15} className="text-[#4CAF50]" />
+                    {phoneChannel.value}
+                  </a>
+                )}
+              </div>
+            </div>
           </div>
         </div>
       </section>

@@ -4,6 +4,7 @@ import Hero from "@/components/Hero";
 import Impact from "@/components/Impact";
 import About from "@/components/About";
 import Gallery from "@/components/Gallery";
+import CaseStudy from "@/components/CaseStudy";
 import Reviews from "@/components/Reviews";
 import Faq from "@/components/Faq";
 import Contact from "@/components/Contact";
@@ -18,6 +19,7 @@ export default function Home() {
    <Hero/>
    <About/>
    <Gallery/>
+   <CaseStudy/>
    <Reviews/>
    <Faq/>
    <Impact/>

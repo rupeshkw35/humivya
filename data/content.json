@@ -25,6 +25,10 @@
                 "href": "/#gallery"
               },
               {
+                "name": "Case Studies",
+                "href": "/#case-studies"
+              },
+              {
                 "name": "Reviews",
                 "href": "/#reviews"
               },
@@ -199,7 +203,7 @@
       "eyebrow": "Gallery",
       "headingLine1": "Moments of kindness,",
       "headingLine2": "one plate at a time",
-      "description": "A look at the volunteers, kitchens and neighbours who turn surplus food into shared meals across Nigeria.",
+      "description": "A look at how Humivya volunteers, kitchens, and community hubs support families and neighbors in need.",
       "filterLabel": "Filter gallery by category",
       "allLabel": "All",
       "categories": ["Volunteers", "Donations", "Community"],
@@ -209,60 +213,32 @@
       "nextLabel": "Next photo",
       "items": [
         {
-          "image": "/hero-2.webp",
-          "imageAlt": "Volunteers packing and sharing food boxes",
-          "category": "Donations",
+          "image": "/gallery-1.webp",
+          "imageAlt": "Humivya NGO outreach volunteers sharing meals with neighbors in need",
+          "category": "Community",
           "size": "feature",
-          "caption": "Volunteers pack surplus meals and fresh produce into boxes for families."
+          "caption": "Handing fresh produce and warm family meal boxes directly to neighbors in need."
         },
         {
-          "image": "/hero-1.webp",
-          "imageAlt": "Smiling volunteer in an orange volunteer t-shirt",
+          "image": "/gallery-2.webp",
+          "imageAlt": "Humivya volunteers preparing and distributing food packages",
           "category": "Volunteers",
           "size": "tall",
-          "caption": "Every delivery starts with a volunteer who shows up."
+          "caption": "Every outreach run starts with a volunteer ready to serve."
         },
         {
-          "image": "/hero-3.webp",
-          "imageAlt": "Hands joined together in a circle",
-          "category": "Community",
-          "size": "square",
-          "caption": "Donors, kitchens and volunteers working as one team."
-        },
-        {
-          "image": "/hero-4.webp",
-          "imageAlt": "Smiling children sharing a meal",
-          "category": "Community",
-          "size": "tall",
-          "caption": "A warm plate, shared with the neighbours who need it most."
-        },
-        {
-          "image": "/hero-5.webp",
-          "imageAlt": "People laughing and enjoying a shared meal",
-          "category": "Community",
-          "size": "wide",
-          "caption": "Good food tastes better together."
-        },
-        {
-          "image": "/hero-1.webp",
-          "imageAlt": "Fresh meals packed in containers at a partner kitchen",
+          "image": "/gallery-3.webp",
+          "imageAlt": "Community members receiving nutritious meals from Humivya",
           "category": "Donations",
           "size": "square",
-          "caption": "Partner kitchens pack extra meals before they go to waste."
+          "caption": "Partner kitchens and donors pack untouched meals for families facing hunger."
         },
         {
-          "image": "/hero-2.webp",
-          "imageAlt": "Volunteers loading food into a delivery vehicle",
-          "category": "Volunteers",
-          "size": "wide",
-          "caption": "Delivery runs get fresh plates to families fast."
-        },
-        {
-          "image": "/hero-3.webp",
-          "imageAlt": "Neighbours collecting food together in their community",
+          "image": "/gallery-4.webp",
+          "imageAlt": "Humivya NGO team supporting underserved families together",
           "category": "Community",
-          "size": "square",
-          "caption": "No neighbour is left behind."
+          "size": "tall",
+          "caption": "Building dignity and connection through shared community meals."
         }
       ],
       "ctaText": "Want to see your own photos here? Join a delivery run and help us fill more plates.",
@@ -405,11 +381,11 @@
       "Contact": {
         "variants": {
           "AbegChopContact1": {
-            "eyebrow": "Contact Us",
+            "eyebrow": "NGO Outreach",
             "headingPrefix": "Let\u2019s share",
             "headingHighlight": "a plate",
             "headingSuffix": "together",
-            "description": "Whether you want to donate surplus food, volunteer for a weekend delivery run, or partner your kitchen with AbegChop, our team is ready to connect.",
+            "description": "Whether you represent an NGO, community shelter, food donor, or volunteer group, reach out to collaborate on rescuing surplus food and serving families in need.",
             "channels": [
               {
                 "icon": "mail",
@@ -505,6 +481,73 @@
             "poweredByName": "Lestow",
             "poweredByHref": "https://lestow.com",
             "legalLinks": []
+          }
+        }
+      },
+      "CaseStudy": {
+        "variants": {
+          "AbegChopCaseStudy1": {
+            "eyebrow": "Humivya Case Studies",
+            "headingPrefix": "How Humivya turns",
+            "headingHighlight": "surplus into impact",
+            "headingSuffix": "across communities",
+            "description": "Real-world NGO programs showing how Humivya partners with local kitchens, shelters, and volunteer drivers across the US to rescue meals at scale.",
+            "readMoreLabel": "Read case study",
+            "closeLabel": "Close case study",
+            "challengeLabel": "The Challenge",
+            "solutionLabel": "Humivya NGO Approach",
+            "ctaLabel": "Partner on a program",
+            "ctaHref": "/#contact",
+            "items": [
+              {
+                "id": "east-austin-food-relief",
+                "title": "East Austin Community Food Relief",
+                "category": "Hunger Relief",
+                "location": "Austin, TX",
+                "image": "/case-study-1.jpg",
+                "imageAlt": "Humivya NGO volunteers packing fresh meals and groceries for neighbors in need",
+                "summary": "Delivering weekly staple groceries, fresh produce, and warm meals to low-income seniors and unhoused neighbors across East Austin.",
+                "challenge": "Hundreds of elderly residents and unhoused individuals in East Austin lacked reliable access to nutritious daily meals and fresh groceries.",
+                "solution": "Humivya NGO established three neighborhood distribution hubs staffed by trained volunteers, providing dignified walk-up meal service and home deliveries for homebound seniors.",
+                "metrics": [
+                  { "value": "14,500+", "label": "Neighbors fed" },
+                  { "value": "120", "label": "NGO volunteers" },
+                  { "value": "16", "label": "Local shelters" }
+                ]
+              },
+              {
+                "id": "houston-family-nutrition",
+                "title": "Houston School & Family Nutrition",
+                "category": "Child & Family Care",
+                "location": "Houston, TX",
+                "image": "/case-study-2.jpg",
+                "imageAlt": "Humivya volunteer handing a family meal box of fresh produce to a mother and child",
+                "summary": "Supporting under-resourced families with weekend nutrition packs so children never return to school hungry on Monday morning.",
+                "challenge": "Over 1,200 children in partner school districts relied on weekday school lunches and faced severe food insecurity over weekends and holidays.",
+                "solution": "Humivya partnered with local educators and community centers to discreetly distribute balanced weekend pantry boxes and fresh fruit packs every Friday.",
+                "metrics": [
+                  { "value": "1,250+", "label": "Children supported" },
+                  { "value": "18", "label": "Partner schools" },
+                  { "value": "98%", "label": "Weekly reach" }
+                ]
+              },
+              {
+                "id": "san-antonio-shelter-outreach",
+                "title": "San Antonio Shelter & Crisis Outreach",
+                "category": "Emergency Relief",
+                "location": "San Antonio, TX",
+                "image": "/case-study-3.jpg",
+                "imageAlt": "Humivya NGO volunteers loading warm meal trays into an outreach van for local shelters",
+                "summary": "Mobilizing rapid-response NGO teams to supply hot meals, clean water, and essential care kits to families in transitional shelters.",
+                "challenge": "Transitional shelters experienced sudden surges in demand during extreme weather and hardship without steady funding for daily hot meals.",
+                "solution": "Humivya launched a 7-day emergency outreach network combining donated supplies, volunteer cooks, and mobile distribution vans to serve shelters directly.",
+                "metrics": [
+                  { "value": "32,000+", "label": "Meals served" },
+                  { "value": "240", "label": "Active volunteers" },
+                  { "value": "24", "label": "Shelters aided" }
+                ]
+              }
+            ]
           }
         }
       }

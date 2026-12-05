@@ -315,7 +315,46 @@ export interface FooterSection {
   };
 }
 
-// 2) Update SiteSections to include Gallery, Reviews, Faq, Contact, and Footer
+export interface CaseStudyMetric {
+  value: string;
+  label: string;
+}
+
+export interface CaseStudyItem {
+  id: string;
+  title: string;
+  category: string;
+  location: string;
+  image: string;
+  imageAlt: string;
+  summary: string;
+  challenge: string;
+  solution: string;
+  metrics: CaseStudyMetric[];
+}
+
+export interface CaseStudyVariantData {
+  eyebrow: string;
+  headingPrefix: string;
+  headingHighlight: string;
+  headingSuffix: string;
+  description: string;
+  readMoreLabel: string;
+  closeLabel: string;
+  challengeLabel: string;
+  solutionLabel: string;
+  ctaLabel: string;
+  ctaHref: string;
+  items: CaseStudyItem[];
+}
+
+export interface CaseStudySection {
+  variants: {
+    AbegChopCaseStudy1: CaseStudyVariantData;
+  };
+}
+
+// 2) Update SiteSections to include Gallery, Reviews, Faq, Contact, Footer, and CaseStudy
 
 export interface SiteSections {
   Header: HeaderSection;
@@ -327,4 +366,5 @@ export interface SiteSections {
   Faq: FaqSection;
   Contact: ContactSection;
   Footer: FooterSection;
+  CaseStudy: CaseStudySection;
 }
