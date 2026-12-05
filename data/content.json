@@ -1,0 +1,513 @@
+{
+  "AbegChop": {
+    "metadata": {
+      "title": "AbegChop | One Plate. One Smile. One Less Hungry Belle",
+      "description": "AbegChop connects surplus food from individuals, homes, and restaurants with people in Nigeria who need it most."
+    },
+    "sections": {
+      "Header": {
+        "variants": {
+          "AbegChopHeader1": {
+            "logoText": "AbegChopdotcom",
+            "logoImage": "/logos.webp",
+            "logoHref": "/",
+            "links": [
+              {
+                "name": "Home",
+                "href": "/#how-it-works"
+              },
+              {
+                "name": "About Us",
+                "href": "/#about"
+              },
+              {
+                "name": "Gallery",
+                "href": "/#gallery"
+              },
+              {
+                "name": "Reviews",
+                "href": "/#reviews"
+              },
+              {
+                "name": "FAQ",
+                "href": "/#faq"
+              },
+              {
+                "name": "Contact",
+                "href": "/#contact"
+              }
+            ],
+            "button": "Donate Now",
+            "buttonHref": "/#donate",
+            "openMenuLabel": "Open menu",
+            "closeMenuLabel": "Close menu"
+          }
+        }
+      },
+      "Hero": {
+        "variants": {
+          "AbegChopHero1": {
+            "badgeText": "Millions of meals shared. Countless lives touched. Join the movement today",
+            "avatars": [
+              "/hero-1.webp",
+              "/hero-2.webp",
+              "/hero-3.webp",
+              "/hero-4.webp"
+            ],
+            "headingLine1": "One plate. One smile. One",
+            "headingLine2": "less hungry belle",
+            "descriptionLine1": "Share your surplus food with those who need it most.",
+            "descriptionLine2": "Because every plate we fill is one less empty stomach.",
+            "primaryButton": "Donate Now",
+            "primaryButtonHref": "/#donate",
+            "secondaryButton": "Learn how it works",
+            "secondaryButtonHref": "/#how-it-works",
+            "gallery": [
+              {
+                "image": "/hero-1.webp",
+                "imageAlt": "Smiling volunteer in an orange volunteer t-shirt",
+                "height": "tall",
+                "caption": "Be part of a growing community fighting hunger one meal at a time."
+              },
+              {
+                "image": "/hero-2.webp",
+                "imageAlt": "Volunteers packing and sharing food boxes",
+                "height": "tall"
+              },
+              {
+                "image": "/hero-3.webp",
+                "imageAlt": "Hands joined together in a circle",
+                "height": "short"
+              },
+              {
+                "image": "/hero-4.webp",
+                "imageAlt": "Smiling children sharing a meal",
+                "height": "tall",
+                "overlay": "Together, we can turn surplus into smiles."
+              },
+              {
+                "image": "/hero-5.webp",
+                "imageAlt": "People laughing and enjoying a shared meal",
+                "height": "tall",
+                "caption": "Together, we can turn surplus into smiles."
+              }
+            ]
+          }
+        }
+      },
+      "Impact": {
+        "variants": {
+          "AbegChopImpact1": {
+            "quote": "Good food should never end up in the bin while a neighbour sleeps hungry. We connect the two, one plate at a time.",
+            "avatars": [
+              "/hero-1.webp",
+              "/hero-2.webp",
+              "/hero-3.webp",
+              "/hero-4.webp"
+            ],
+            "rating": 4.9,
+            "ratingLabel": "Rated by our donors",
+            "metricsTitle": "Our Impact So Far",
+            "metricsDescription": "Every plate shared is surplus rescued and a neighbour fed. See what our donors, volunteers and partner kitchens have achieved together.",
+            "stats": [
+              {
+                "value": 250,
+                "suffix": "K+",
+                "label": "Meals shared"
+              },
+              {
+                "value": 800,
+                "suffix": "+",
+                "label": "Homes and restaurants donating"
+              },
+              {
+                "value": 12,
+                "label": "Cities reached across Nigeria"
+              }
+            ],
+            "partners": [
+              {
+                "name": "Harvest Table",
+                "icon": "wheat"
+              },
+              {
+                "name": "FreshRoute",
+                "icon": "truck"
+              },
+              {
+                "name": "GiveBasket",
+                "icon": "basket"
+              },
+              {
+                "name": "Kitchen Hands",
+                "icon": "chef"
+              },
+              {
+                "name": "CareLink",
+                "icon": "handshake"
+              },
+              {
+                "name": "Community Pantry",
+                "icon": "utensils"
+              }
+            ]
+          }
+        }
+      },
+      "About": {
+        "variants": {
+          "AbegChopAbout1": {
+            "eyebrow": "About Us",
+            "headingPrefix": "We turn surplus food into",
+            "headingHighlight": "shared plates",
+            "headingSuffix": "for every neighbour",
+            "description": "AbegChop connects homes, restaurants and individuals who have food to spare with families across Nigeria who need it most. No good meal should go to waste while someone sleeps hungry.",
+            "values": [
+              {
+                "icon": "basket",
+                "title": "Rescue surplus food",
+                "description": "We collect extra meals and fresh produce before they go to waste."
+              },
+              {
+                "icon": "truck",
+                "title": "Deliver with care",
+                "description": "Volunteers get every plate to the people and communities who need it, fast and fresh."
+              },
+              {
+                "icon": "handshake",
+                "title": "Grow the community",
+                "description": "Donors, kitchens and volunteers work together so no neighbour is left behind."
+              }
+            ],
+            "primaryButton": "Become a volunteer",
+            "primaryButtonHref": "/#contact",
+            "secondaryButton": "Our story",
+            "secondaryButtonHref": "/#about",
+            "mainImage": "/hero-2.webp",
+            "mainImageAlt": "Volunteers packing and sharing food boxes",
+            "secondaryImage": "/hero-4.webp",
+            "secondaryImageAlt": "Smiling children sharing a meal",
+            "badgeValue": 250,
+            "badgeSuffix": "K+",
+            "badgeLabel": "Meals shared so far"
+          }
+        }
+      },
+      "Gallery": {
+  "variants": {
+    "AbegChopGallery1": {
+      "eyebrow": "Gallery",
+      "headingLine1": "Moments of kindness,",
+      "headingLine2": "one plate at a time",
+      "description": "A look at the volunteers, kitchens and neighbours who turn surplus food into shared meals across Nigeria.",
+      "filterLabel": "Filter gallery by category",
+      "allLabel": "All",
+      "categories": ["Volunteers", "Donations", "Community"],
+      "openLabel": "View photo",
+      "closeLabel": "Close gallery",
+      "prevLabel": "Previous photo",
+      "nextLabel": "Next photo",
+      "items": [
+        {
+          "image": "/hero-2.webp",
+          "imageAlt": "Volunteers packing and sharing food boxes",
+          "category": "Donations",
+          "size": "feature",
+          "caption": "Volunteers pack surplus meals and fresh produce into boxes for families."
+        },
+        {
+          "image": "/hero-1.webp",
+          "imageAlt": "Smiling volunteer in an orange volunteer t-shirt",
+          "category": "Volunteers",
+          "size": "tall",
+          "caption": "Every delivery starts with a volunteer who shows up."
+        },
+        {
+          "image": "/hero-3.webp",
+          "imageAlt": "Hands joined together in a circle",
+          "category": "Community",
+          "size": "square",
+          "caption": "Donors, kitchens and volunteers working as one team."
+        },
+        {
+          "image": "/hero-4.webp",
+          "imageAlt": "Smiling children sharing a meal",
+          "category": "Community",
+          "size": "tall",
+          "caption": "A warm plate, shared with the neighbours who need it most."
+        },
+        {
+          "image": "/hero-5.webp",
+          "imageAlt": "People laughing and enjoying a shared meal",
+          "category": "Community",
+          "size": "wide",
+          "caption": "Good food tastes better together."
+        },
+        {
+          "image": "/hero-1.webp",
+          "imageAlt": "Fresh meals packed in containers at a partner kitchen",
+          "category": "Donations",
+          "size": "square",
+          "caption": "Partner kitchens pack extra meals before they go to waste."
+        },
+        {
+          "image": "/hero-2.webp",
+          "imageAlt": "Volunteers loading food into a delivery vehicle",
+          "category": "Volunteers",
+          "size": "wide",
+          "caption": "Delivery runs get fresh plates to families fast."
+        },
+        {
+          "image": "/hero-3.webp",
+          "imageAlt": "Neighbours collecting food together in their community",
+          "category": "Community",
+          "size": "square",
+          "caption": "No neighbour is left behind."
+        }
+      ],
+      "ctaText": "Want to see your own photos here? Join a delivery run and help us fill more plates.",
+      "button": "Become a volunteer",
+      "buttonHref": "/#contact"
+    }
+  }
+},
+      "Reviews": {
+        "variants": {
+          "AbegChopReviews1": {
+            "eyebrow": "Community Voices",
+            "headingPrefix": "Stories from",
+            "headingHighlight": "real neighbours",
+            "headingSuffix": "and partners",
+            "description": "Hear from the home cooks, restaurant owners, and volunteers who keep warm plates moving across Nigeria every day.",
+            "rating": 4.9,
+            "ratingLabel": "4.9 out of 5 from 1,400+ community reviews",
+            "filterLabel": "Filter reviews by role",
+            "allLabel": "All",
+            "categories": ["Donors", "Volunteers", "Partners"],
+            "items": [
+              {
+                "name": "Chidinma Okafor",
+                "role": "Restaurant Partner",
+                "category": "Partners",
+                "location": "Lekki, Lagos",
+                "avatar": "/hero-1.webp",
+                "rating": 5,
+                "quote": "Instead of throwing away trays of jollof and stew after service, AbegChop volunteers pick them up within 30 minutes and get them to families nearby.",
+                "mealsShared": "1,240+ plates shared"
+              },
+              {
+                "name": "Tunde Adebayo",
+                "role": "Weekend Volunteer",
+                "category": "Volunteers",
+                "location": "Ikeja, Lagos",
+                "avatar": "/hero-2.webp",
+                "rating": 5,
+                "quote": "Every Saturday delivery run feels like visiting family. Seeing the relief and smiles when warm meals arrive makes every mile worth it.",
+                "mealsShared": "320+ deliveries"
+              },
+              {
+                "name": "Amina Bello",
+                "role": "Home Donor",
+                "category": "Donors",
+                "location": "Wuse II, Abuja",
+                "avatar": "/hero-4.webp",
+                "rating": 5,
+                "quote": "After our family celebrations we always have extra food. Logging a pickup takes two minutes and knowing nothing goes to waste brings real peace of mind.",
+                "mealsShared": "180+ plates shared"
+              },
+              {
+                "name": "Emeka Nwosu",
+                "role": "Bakery Owner",
+                "category": "Partners",
+                "location": "GRA, Port Harcourt",
+                "avatar": "/hero-5.webp",
+                "rating": 5,
+                "quote": "Our day-old bread and pastries now feed local shelters every evening. The coordination is seamless and the team treats every donor with respect.",
+                "mealsShared": "2,100+ loaves shared"
+              },
+              {
+                "name": "Zainab Musa",
+                "role": "Route Coordinator",
+                "category": "Volunteers",
+                "location": "Kano Municipal",
+                "avatar": "/hero-3.webp",
+                "rating": 5,
+                "quote": "AbegChop gave our neighbourhood a simple way to look out for one another. Donors, riders, and kitchens move as one big team.",
+                "mealsShared": "540+ deliveries"
+              },
+              {
+                "name": "Femi Ogunleye",
+                "role": "Event Caterer",
+                "category": "Donors",
+                "location": "Bodija, Ibadan",
+                "avatar": "/hero-1.webp",
+                "rating": 5,
+                "quote": "Events always have surplus portions. Knowing there is a trusted network ready to collect and share them safely has changed how we cater.",
+                "mealsShared": "890+ plates shared"
+              }
+            ],
+            "ctaText": "Have you shared a plate or joined a delivery run with us?",
+            "button": "Share your story",
+            "buttonHref": "/#contact"
+          }
+        }
+      },
+      "Faq": {
+        "variants": {
+          "AbegChopFaq1": {
+            "eyebrow": "FAQ",
+            "headingPrefix": "Questions you",
+            "headingHighlight": "might have",
+            "headingSuffix": "for us",
+            "description": "Everything you need to know about sharing surplus food, joining a delivery run, and keeping every plate safe and fresh.",
+            "filterLabel": "Filter questions by topic",
+            "allLabel": "All",
+            "categories": ["Donating", "Volunteering", "Safety"],
+            "items": [
+              {
+                "question": "Who can donate surplus food on AbegChop?",
+                "answer": "Anyone with wholesome, untouched surplus food can donate — including households after family gatherings, restaurants, bakeries, hotels, and event caterers.",
+                "category": "Donating"
+              },
+              {
+                "question": "What types of food do you accept?",
+                "answer": "We accept freshly cooked meals, packaged dry goods, baked items, and fresh produce that have been stored safely and are still within their best-before window.",
+                "category": "Safety"
+              },
+              {
+                "question": "How quickly are donated meals picked up?",
+                "answer": "Once you log a pickup, nearby volunteers are notified immediately. Most pickups in active city zones happen within 30 to 60 minutes so meals arrive warm and fresh.",
+                "category": "Donating"
+              },
+              {
+                "question": "How do you ensure food safety and hygiene?",
+                "answer": "All donors follow our simple packaging and temperature checklist, and our volunteers use insulated food-grade carriers for every delivery run.",
+                "category": "Safety"
+              },
+              {
+                "question": "How can I sign up as a volunteer rider or coordinator?",
+                "answer": "Click Become a volunteer or reach out through our contact section. You can choose flexible weekend or weekday delivery slots in your own neighbourhood.",
+                "category": "Volunteering"
+              },
+              {
+                "question": "Which cities does AbegChop currently serve?",
+                "answer": "We actively operate across Lagos, Abuja, Port Harcourt, Ibadan, and Kano, with new community hubs launching every month.",
+                "category": "Volunteering"
+              }
+            ],
+            "supportTitle": "Still have questions?",
+            "supportDescription": "Our community team is happy to help you set up a recurring restaurant pickup or join your first delivery run.",
+            "button": "Contact our team",
+            "buttonHref": "/#contact"
+          }
+        }
+      },
+      "Contact": {
+        "variants": {
+          "AbegChopContact1": {
+            "eyebrow": "Contact Us",
+            "headingPrefix": "Let\u2019s share",
+            "headingHighlight": "a plate",
+            "headingSuffix": "together",
+            "description": "Whether you want to donate surplus food, volunteer for a weekend delivery run, or partner your kitchen with AbegChop, our team is ready to connect.",
+            "channels": [
+              {
+                "icon": "mail",
+                "label": "Email us",
+                "value": "info@xyz.com",
+                "href": "mailto:info@xyz.com"
+              },
+              {
+                "icon": "phone",
+                "label": "Call dispatch",
+                "value": "+1 000-000-000",
+                "href": "tel:+1000000000"
+              },
+              {
+                "icon": "mapPin",
+                "label": "Main hub",
+                "value": "742 Evergreen Terrace, Austin, TX 78701, USA"
+              },
+              {
+                "icon": "clock",
+                "label": "Pickup hours",
+                "value": "Mon \u2013 Sun, 7:00 AM \u2013 9:00 PM"
+              }
+            ],
+            "formTitle": "Send us a message",
+            "formSubtitle": "Tell us how you would like to help and we will respond within a few hours.",
+            "topicLabel": "I want to",
+            "topics": ["Donate Food", "Volunteer", "Partner Kitchen", "General"],
+            "nameLabel": "Full name",
+            "namePlaceholder": "e.g. Chidinma Okafor",
+            "emailLabel": "Email address",
+            "emailPlaceholder": "you@example.com",
+            "locationLabel": "City or neighbourhood",
+            "locationPlaceholder": "e.g. Lekki, Lagos",
+            "messageLabel": "Message",
+            "messagePlaceholder": "Share details about your surplus food, schedule, or question...",
+            "submitButton": "Send message",
+            "successTitle": "Message received!",
+            "successDescription": "Thank you for reaching out to AbegChop. A local coordinator will get back to you shortly.",
+            "resetButton": "Send another message"
+          }
+        }
+      },
+      "Footer": {
+        "variants": {
+          "AbegChopFooter1": {
+            "logoText": "AbegChopdotcom",
+            "logoImage": "/logos.webp",
+            "logoHref": "/",
+            "tagline": "Connecting surplus food from homes, kitchens, and restaurants with neighbours across Nigeria who need it most.",
+            "newsletterTitle": "Stay in the loop",
+            "newsletterDescription": "Get monthly impact stories and community delivery updates.",
+            "newsletterPlaceholder": "Enter your email",
+            "newsletterButton": "Subscribe",
+            "newsletterSuccess": "You\u2019re subscribed! Thanks for joining the movement.",
+            "columns": [
+              {
+                "title": "Explore",
+                "links": [
+                  { "name": "How it works", "href": "/#how-it-works" },
+                  { "name": "Impact", "href": "/#impact" },
+                  { "name": "About Us", "href": "/#about" },
+                  { "name": "Gallery", "href": "/#gallery" }
+                ]
+              },
+              {
+                "title": "Community",
+                "links": [
+                  { "name": "Reviews", "href": "/#reviews" },
+                  { "name": "FAQ", "href": "/#faq" },
+                  { "name": "Become a volunteer", "href": "/#contact" },
+                  { "name": "Partner kitchens", "href": "/#contact" }
+                ]
+              },
+              {
+                "title": "Support",
+                "links": [
+                  { "name": "Donate food", "href": "/#contact" },
+                  { "name": "Contact team", "href": "/#contact" },
+                  { "name": "info@xyz.com", "href": "mailto:info@xyz.com" },
+                  { "name": "+1 000-000-000", "href": "tel:+1000000000" }
+                ]
+              }
+            ],
+            "socials": [
+              { "name": "Instagram", "href": "https://www.instagram.com/", "icon": "instagram" },
+              { "name": "X / Twitter", "href": "https://x.com/", "icon": "twitter" },
+              { "name": "Facebook", "href": "https://www.facebook.com/", "icon": "facebook" },
+              { "name": "LinkedIn", "href": "https://www.linkedin.com/", "icon": "linkedin" }
+            ],
+            "copyright": "\u00A9 2026 AbegChop. All rights reserved.",
+            "poweredByPrefix": "Powered by",
+            "poweredByName": "Lestow",
+            "poweredByHref": "https://lestow.com",
+            "legalLinks": []
+          }
+        }
+      }
+    }
+  }
+}
